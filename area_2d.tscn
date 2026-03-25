@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://b5a1d6e4hfrmg"]
+
+[ext_resource type="Script" uid="uid://4ghedbyutxvu" path="res://ball.gd" id="1_dl81w"]
+[ext_resource type="Texture2D" uid="uid://csopn5pvoc158" path="res://picture/moon.png" id="1_gf172"]
+[ext_resource type="Script" path="res://paddle.gd" id="2_06g9k"]
+[ext_resource type="Script" path="res://game_manager.gd" id="3_k1j7f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dl81w"]
+radius = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w4x4"]
+size = Vector2(15, 80)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3z1p9"]
+font_size = 48
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2f8k7"]
+font_size = 32
+font_color = Color(1, 1, 1, 1)
+
+[node name="Game" type="Node2D" unique_id=767176930]
+script = ExtResource("3_k1j7f")
+
+[node name="PlayerPaddle" type="CharacterBody2D" parent="." unique_id=325992830]
+position = Vector2(50, 300)
+groups = ["paddle"]
+script = ExtResource("2_06g9k")
+
+[node name="ColorRect" type="ColorRect" parent="PlayerPaddle" unique_id=123456789]
+anchors_preset = 0
+offset_right = 15.0
+offset_bottom = 80.0
+color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerPaddle" unique_id=374422931]
+shape = SubResource("RectangleShape2D_8w4x4")
+
+[node name="Area2D" type="Area2D" parent="PlayerPaddle" unique_id=111222333]
+groups = ["paddle"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerPaddle/Area2D" unique_id=444555666]
+shape = SubResource("RectangleShape2D_8w4x4")
+
+[node name="AI_Paddle" type="CharacterBody2D" parent="." unique_id=123456789]
+position = Vector2(750, 300)
+groups = ["paddle"]
+script = ExtResource("2_06g9k")
+
+[node name="ColorRect" type="ColorRect" parent="AI_Paddle" unique_id=987654321]
+anchors_preset = 0
+offset_right = 15.0
+offset_bottom = 80.0
+color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AI_Paddle" unique_id=111222333]
+shape = SubResource("RectangleShape2D_8w4x4")
+
+[node name="Area2D" type="Area2D" parent="AI_Paddle" unique_id=777888999]
+groups = ["paddle"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AI_Paddle/Area2D" unique_id=999888777]
+shape = SubResource("RectangleShape2D_8w4x4")
+
+[node name="Ball" type="Area2D" parent="." unique_id=456789123]
+position = Vector2(400, 300)
+script = ExtResource("1_dl81w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=789123456]
+shape = SubResource("CircleShape2D_dl81w")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=369258147]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_gf172")
+
+[node name="PlayerScore" type="Label" parent="." unique_id=147258369]
+position = Vector2(200, 50)
+text = "0"
+label_settings = SubResource("LabelSettings_3z1p9")
+
+[node name="AIScore" type="Label" parent="." unique_id=369258741]
+position = Vector2(600, 50)
+text = "0"
+label_settings = SubResource("LabelSettings_3z1p9")
+
+[node name="StartScreen" type="ColorRect" parent="." unique_id=12345678]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StartScreen" unique_id=87654321]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+align_mode = 1
+valign = 1
+
+[node name="TitleLabel" type="Label" parent="StartScreen/VBoxContainer" unique_id=11223344]
+text = "PONG"
+label_settings = SubResource("LabelSettings_3z1p9")
+
+[node name="StartButton" type="Button" parent="StartScreen/VBoxContainer" unique_id=44332211]
+text = "Start Game"
+
+[node name="PauseScreen" type="ColorRect" parent="." unique_id=55667788]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen" unique_id=88776655]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseLabel" type="Label" parent="PauseScreen/VBoxContainer" unique_id=55443322]
+text = "Paused"
+label_settings = SubResource("LabelSettings_3z1p9")
+
+[node name="ResumeButton" type="Button" parent="PauseScreen/VBoxContainer" unique_id=22334455]
+text = "Resume"
+
+[node name="GameOverScreen" type="ColorRect" parent="." unique_id=99887766]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverScreen" unique_id=66778899]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverLabel" type="Label" parent="GameOverScreen/VBoxContainer" unique_id=99775533]
+text = "Game Over"
+label_settings = SubResource("LabelSettings_3z1p9")
+
+[node name="WinnerLabel" type="Label" parent="GameOverScreen/VBoxContainer" unique_id=33557799]
+text = "Winner: Player"
+label_settings = SubResource("LabelSettings_2f8k7")
+
+[node name="RestartButton" type="Button" parent="GameOverScreen/VBoxContainer" unique_id=77553311]
+text = "Restart Game"
+
+
